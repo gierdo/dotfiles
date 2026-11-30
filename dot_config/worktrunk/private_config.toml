@@ -98,12 +98,12 @@ worktree-path = "{{ repo_path }}/worktrees/{{ branch | sanitize }}"
 #
 # Persistent flag values for `wt list`. Override on command line as needed.
 #
-# [list]
+[list]
 # summary = false    # Enable LLM branch summaries (requires [commit.generation])
 #
 # full = false       # Show CI status and LLM summaries (--full)
-# branches = false   # Include branches without worktrees (--branches)
-# remotes = false    # Include remote-only branches (--remotes)
+branches = true      # Include branches without worktrees (--branches)
+remotes = true       # Include remote-only branches (--remotes)
 #
 # json-schema = 2    # JSON output schema: 2 (envelope, default) or 1 (bare array)
 #
