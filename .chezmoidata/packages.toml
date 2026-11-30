@@ -77,7 +77,6 @@ crates = [
   "jj-cli",
   "lazyjj",
   "mergiraf",
-  "mise",
   "netscanner",
   "ntap",
   "ouch",
