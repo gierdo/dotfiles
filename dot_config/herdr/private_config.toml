@@ -469,39 +469,33 @@ type = "plugin_action"
 command = "herdr-splits.resize-right"
 description = "Resize - right"
 
-# Override herdr's built-in "new worktree" key (prefix+shift+g) with worktrunk's
-# default-branch switch/create picker:
+# Free bindings for wtherdr
+goto = ""
+new_worktree = ""
+
+[[keys.command]]
+key = "prefix+g"
+type = "plugin_action"
+command = "wtherdr.switch"
+description = "󱓎 wt switch"
+
+[[keys.command]]
+key = "prefix+ctrl+g"
+type = "plugin_action"
+command = "wtherdr.merge"
+description = " wt merge"
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "plugin_action"
+command = "wtherdr.remove"
+description = "󱓌 wt remove"
+
 [[keys.command]]
 key = "prefix+shift+g"
 type = "plugin_action"
-command = "worktrunk.open"
-description = "Worktree: switch / create from default branch"
-
-# Optional: bind current-branch creation separately.
-[[keys.command]]
-key = "prefix+shift+c"
-type = "plugin_action"
-command = "worktrunk.open-current"
-description = "Worktree: switch / create from current branch"
-
-# Optional: include remote-tracking branches for this picker.
-[[keys.command]]
-key = "prefix+shift+r"
-type = "plugin_action"
-command = "worktrunk.open-with-remotes"
-description = "Worktree: switch / create from local or remote branches"
-
-[[keys.command]]
-key = "prefix+shift+d"
-type = "plugin_action"
-command = "worktrunk.remove"
-description = "Worktree: remove"
-
-[[keys.command]]
-key = "prefix+shift+m"
-type = "plugin_action"
-command = "worktrunk.merge"
-description = "Worktree: merge into the target branch"
+command = "wtherdr.create"
+description = "󱓊 wt create"
 
 ## herdr-bar
 
