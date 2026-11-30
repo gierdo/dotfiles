@@ -116,6 +116,10 @@ split_horizontal = "prefix+\""
 # previous_workspace = "" # optional, unset by default
 # next_workspace = ""     # optional, unset by default
 
+# Free bindings for wtherdr
+goto = ""
+new_worktree = ""
+
 # --- workspace navigation & management (active) ---
 # Switching (high frequency): indexed jump + adjacent cycle.
 switch_workspace = "prefix+shift+1..9"
@@ -176,13 +180,14 @@ new_workspace = "prefix+shift+n"
 # type = "popup" opens a session-modal terminal without changing the tab layout.
 # Popup width and height accept terminal cells or percentages such as "80%".
 # On Windows, command strings run through cmd.exe /d /c.
-[[keys.command]]
-key = "prefix+alt+g"
-type = "popup"
-command = "lazygit"
-width = "80%"
-height = "80%"
-description = "Open lazygit"
+
+# [[keys.command]]
+# key = "prefix+alt+g"
+# type = "popup"
+# command = "lazygit"
+# width = "80%"
+# height = "80%"
+# description = "Open lazygit"
 
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
@@ -468,10 +473,6 @@ key = "alt+l"
 type = "plugin_action"
 command = "herdr-splits.resize-right"
 description = "Resize - right"
-
-# Free bindings for wtherdr
-goto = ""
-new_worktree = ""
 
 [[keys.command]]
 key = "prefix+g"
