@@ -1,7 +1,6 @@
 {
   "debugLog": false,
   "permissionReviewLog": true,
-  "yoloMode": false,
   "doublePressToConfirm": true,
   "forwardingTimeoutMs": 600000,
   "piInfrastructureReadPaths": [],
