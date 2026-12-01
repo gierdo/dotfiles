@@ -7,7 +7,7 @@ description: Use when starting feature work that needs isolation from current wo
 
 ## Overview
 
-Ensure work happens in an isolated workspace managed by **Worktrunk (`wt`)** (https://worktrunk.dev/), paired with Herdr workspace registration (`herdr worktree open` and `herdr workspace close`) when running inside Herdr (`HERDR_ENV=1`).
+Ensure work happens in an isolated workspace managed by **Worktrunk (`wt`)** (<https://worktrunk.dev/>), paired with Herdr workspace registration (`herdr worktree open` and `herdr workspace close`) when running inside Herdr (`HERDR_ENV=1`).
 
 **Core principle:** Detect existing isolation first. Use Worktrunk (`wt`) for all worktree creation, switching, hook execution, merging, and removal. Never call raw `git worktree` commands or legacy native worktree wrappers directly.
 
@@ -118,7 +118,7 @@ npm test / cargo test / pytest / go test ./...
 
 **If tests pass:** Report ready.
 
-```
+```text
 Worktree ready at <full-path> (branch: <branch-name>)
 Tests passing (<N> tests, 0 failures)
 Ready to implement <feature-name>
@@ -160,7 +160,7 @@ If discarding an unmerged worktree intentionally, add `--force -D` to `wt remove
 | Register worktree in Herdr (`HERDR_ENV=1`) | `herdr worktree open --cwd "$repo_root" --path "$wtpath" --label "$LABEL" --no-focus --json` |
 | Dependencies already provisioned by `wt` hooks | Skip manual install, run baseline tests (Step 2) |
 | Tests fail during baseline | Report failures + ask |
-| Merge & clean up worktree | `wt merge "$TARGET" -C "$WTPATH" --no-remove -y` then `wt remove --foreground -C "$MAIN_PATH" "$BRANCH" -y` |
+| Merge & clean up worktree | `wt merge "$TARGET" -C "$WTPATH" --no-remove -y` then `wt remove --foreground -C "$MAIN_PATH" "$BRANCH" -y` then close the herdr workspace (`HERDR_ENV=1`)|
 | Close Herdr workspace (`HERDR_ENV=1`) | `herdr workspace close "$WORKSPACE_ID"` |
 
 ## Common Rationalizations
