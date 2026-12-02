@@ -56,7 +56,7 @@
 #
 # `~` expands to the home directory. Relative paths resolve from `repo_path`.
 
-worktree-path = "{{ repo_path }}/worktrees/{{ branch | sanitize }}"
+worktree-path = "{{ repo_path }}/worktrees/{{ branch }}"
 
 #
 # ## LLM commit messages
