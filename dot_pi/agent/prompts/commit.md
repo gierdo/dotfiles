@@ -1,21 +1,23 @@
 ---
-description: Generate a conventional commit message for staged changes
-argument-hint: "[instructions]"
+description: "Commit staged changes with a self-contained conventional commit message"
+argument-hint: "[instructions, e.g. 'message only' or 'leave the docs dir']"
 ---
-Inspect the staged changes and generate a conventional commit message following the `software-engineering` skill standards.
+Load the `software-engineering` skill. Commit the staged changes.
 
-1. **Inspect Changes**:
-   - Run `git diff --staged` using bash to inspect all staged modifications.
-   - If nothing is staged, run `git status`, notify the user that no changes are staged, and summarize unstaged changes that could be staged.
+Instructions: ${@:-none}
 
-2. **Format Conventional Commit Message**:
-   - Format: `<type>(<scope>): <short description>`
-   - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
-   - Subject line: 50 characters or fewer, imperative mood ("add", not "added" or "adds"), lowercase, no trailing period.
-   - Scope is optional; only include when obvious from context.
-   - If a body is necessary to describe motivation or context, add a blank line and wrap at 72 characters. Focus on why and what rather than how.
-   - If there are breaking changes, include `BREAKING CHANGE:` in the footer.
-   - User instructions to consider: ${@:-none}.
+1. Inspect: run `git status --short`, `git diff --staged` and `git log -15 --format=%s`.
+   - Nothing staged and the instructions say what to include or leave out: stage exactly those paths by name.
+   - Nothing staged and no such instructions: stop, list the unstaged and untracked changes, and ask what to stage.
+   - Never use `git add -A`; unrelated files (notes, untracked dirs) must stay out of the commit.
 
-3. **Output**:
-   - Output ONLY the commit message in a single code block, with no additional commentary or preamble.
+2. Write the message:
+   - Match the repo's convention from the log. Default: conventional commits (`feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`), optional scope only when obvious.
+   - Subject: 50 characters or fewer, imperative, lowercase, no trailing period.
+   - Add a body (wrapped at 72) only for the why. Add `BREAKING CHANGE:` in the footer when applicable.
+   - Make it self-contained. A reader of `git log` has no session context, so do not refer to review finding numbers, plan phases or "as discussed".
+
+3. Commit with `git commit`; keep hooks on. If a hook fails, fix the cause and create a new commit instead of amending.
+   - If the instructions say "message only", print the message in a single code block and do not commit.
+
+4. Report the short hash and subject, nothing else.
