@@ -178,6 +178,14 @@
       "git -C * ls-files*": "allow",
       "git -C * cat-file *": "allow",
       "git worktree list*": "allow",
+      "git branch -a": "allow",
+      "git --version": "allow",
+      "command -v *": "allow",
+      "uv --version": "allow",
+      "node -v": "allow",
+      "rumdl --version": "allow",
+      "rumdl check*": "allow",
+      "rumdl check*--fix*": "ask",
       "glab mr view*": "allow",
       "glab mr diff*": "allow",
       "glab mr list*": "allow",
@@ -210,7 +218,7 @@
     "mcp": {
       "mcp_status": "allow",
       "npx_*": "allow",
-      "nvim_editor_mcp:*": "allow",
+      "nvim-editor-mcp:*": "allow",
       "serena:initial_instructions": "allow",
       "serena:list_dir": "allow",
       "serena:find_file": "allow",
@@ -251,6 +259,7 @@
     "read_url_content": "allow",
     "fetch_content": "allow",
     "get_search_content": "allow",
+    "source_check": "allow",
     "web_enable": "allow"
   },
   "shellTools": {
