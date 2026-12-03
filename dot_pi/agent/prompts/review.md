@@ -2,11 +2,12 @@
 description: Review code or changes using the merge-review workflow and software-engineering skill
 argument-hint: "[target or base_branch] [-- extra focus areas]"
 ---
-Execute a code review using the `merge-review` workflow (from the `pi-workflow-executor` package) and the software-engineering skill mindset.
+
+Execute a code review using the `merge-review` workflow and the software-engineering skill mindset.
 
 1. **Activate Skills and Start the Workflow**:
    - Load the `software-engineering` skill (`skills/sw-engineer/SKILL.md`).
-   - The `merge-review` workflow is provided by the `pi-workflow-executor` package; there is no `workflow-executor` skill to load. Start it with `workflow_start({ workflow: "merge-review", task: "<slug>", prompt: "..." })` and read the definition path the tool returns.
+   - Start the merge-review workflow with `workflow_start({ workflow: "merge-review", task: "<slug>", prompt: "..." })` and read the definition path the tool returns.
 
 2. **Determine Review Scope**:
    - Target change: If a branch, PR, or commit range is provided in `${@:-}`, use it. Otherwise, default to the current branch (`HEAD`).

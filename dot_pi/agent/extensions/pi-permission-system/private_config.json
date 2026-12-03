@@ -3,7 +3,7 @@
   "permissionReviewLog": true,
   "doublePressToConfirm": true,
   "forwardingTimeoutMs": 600000,
-  "piInfrastructureReadPaths": [],
+  "piInfrastructureReadPaths": ["~/.pi/agent/git/*"],
   "authorizerChain": [
     "subagent-inherit-manual"
   ],
