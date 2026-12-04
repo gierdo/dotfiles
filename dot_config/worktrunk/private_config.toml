@@ -212,6 +212,10 @@ remotes = true       # Include remote-only branches (--remotes)
 #
 # [switch]
 # cd = true          # Change directory after switching (--no-cd to skip)
+
+[switch]
+cd = false          # Change directory after switching (--no-cd to skip)
+
 #
 # [switch.picker]
 # pager = "delta --paging=never"   # Example: override git's core.pager for diff preview
@@ -420,3 +424,8 @@ exclude = ["woktrees/"]
 # ## User hooks
 #
 # See `wt hook` (https://worktrunk.dev/hook/) for hook types, execution order, template variables, and examples. User hooks apply to all projects; project hooks (https://worktrunk.dev/config/#project-hooks) apply only to that repository.
+
+# Open the switched-to worktree as a herdr worktree (workspace) instead of a bare cd.
+# Only acts inside a herdr-managed pane (HERDR_ENV=1). --cwd must be the primary checkout: herdr rejects linked worktrees as source.
+[post-switch]
+herdr = '''[ "${HERDR_ENV:-}" = 1 ] && herdr worktree open --cwd "{{ primary_worktree_path }}" --path "{{ worktree_path }}" --focus || true'''
