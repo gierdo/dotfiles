@@ -219,6 +219,7 @@
       "mcp_status": "allow",
       "npx_*": "allow",
       "nvim_editor_mcp": "allow",
+      "nvim-editor-mcp_*": "allow",
       "serena:initial_instructions": "allow",
       "serena:list_dir": "allow",
       "serena:find_file": "allow",
