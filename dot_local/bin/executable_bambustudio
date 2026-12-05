@@ -1,0 +1,38 @@
+#!/bin/bash
+
+EXECUTABLE_PATH="${HOME}/.local/share/BambuStudio.AppImage"
+
+mkdir -p "${HOME}/.local/share"
+
+if [ ! -f "$EXECUTABLE_PATH" ] || [ "$*" = "--update" ]; then
+  DOWNLOAD_URL=$(curl -fsSL https://api.github.com/repos/bambulab/BambuStudio/releases/latest |
+    jq -r '.assets[].browser_download_url | select(contains("ubu24") and endswith(".AppImage"))')
+
+  if [ -z "$DOWNLOAD_URL" ]; then
+    echo "Could not find the latest Bambu Studio AppImage download URL" >&2
+    exit 1
+  fi
+
+  TMP_FILE=$(mktemp)
+  wget -O "$TMP_FILE" "$DOWNLOAD_URL"
+  chmod +x "$TMP_FILE"
+  mv "$TMP_FILE" "$EXECUTABLE_PATH"
+
+  mkdir -p "${HOME}/.local/share/applications"
+  cat >"${HOME}/.local/share/applications/bambustudio.desktop" <<EOF
+[Desktop Entry]
+Name=BambuStudio
+GenericName=3D Printing Software
+Icon=com.bambulab.BambuStudio
+Exec=${HOME}/.local/bin/bambustudio %U
+Terminal=false
+Type=Application
+MimeType=model/stl;model/3mf;application/vnd.ms-3mfdocument;application/prs.wavefront-obj;application/x-amf;x-scheme-handler/bambustudio;model/step;
+Categories=Graphics;3DGraphics;Engineering;
+Keywords=3D;Printing;Slicer;slice;3D;printer;convert;gcode;stl;obj;amf;SLA
+StartupNotify=false
+StartupWMClass=bambu-studio
+EOF
+fi
+
+"$EXECUTABLE_PATH" "$@"
