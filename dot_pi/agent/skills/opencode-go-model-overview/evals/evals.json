@@ -1,0 +1,23 @@
+{
+  "skill_name": "opencode-go-model-overview",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which opencode-go model should I use for everyday coding? I care about quality but I don't want to overpay.",
+      "expected_output": "A sourced cost table plus a performance-vs-cost table, with a clear recommendation that distinguishes general intelligence from coding benchmarks and notes tiered or contributor-model caveats.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Give me an overview of the current opencode-go models and what each one costs. Then tell me which ones are actually good value.",
+      "expected_output": "The full catalog cost table, the Artificial Analysis scores where available, and a value conclusion that identifies the best quality-per-dollar options and flags models without benchmark data.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm on OpenCode Go. What models are included right now, and which is the best for hard reasoning tasks?",
+      "expected_output": "A current model list with prices and request/allowance context where available, plus a recommendation for hard reasoning based on the highest Intelligence Index scores and the Go subscription page.",
+      "files": []
+    }
+  ]
+}
