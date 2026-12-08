@@ -429,3 +429,9 @@ exclude = ["woktrees/"]
 # Only acts inside a herdr-managed pane (HERDR_ENV=1). --cwd must be the primary checkout: herdr rejects linked worktrees as source.
 [post-switch]
 herdr = '''[ "${HERDR_ENV:-}" = 1 ] && herdr worktree open --cwd "{{ primary_worktree_path }}" --path "{{ worktree_path }}" --focus || true'''
+
+# Close the herdr workspace of a removed worktree (covers wt remove, wt merge and manual removal).
+# Matches on the checkout path because the worktree no longer exists when post-remove runs.
+# Runs in the background, so it does not race with the removal itself.
+[post-remove]
+herdr = '''[ "${HERDR_ENV:-}" = 1 ] && herdr workspace list | jq -r --arg p "{{ worktree_path }}" '.result.workspaces[] | select(.worktree.checkout_path == $p) | .workspace_id' | while read -r id; do herdr workspace close "$id"; done || true'''
