@@ -124,6 +124,7 @@
           "gpt-5.2"
         ],
         "opencode-go": [
+          "subq-savant-1.4-free",
           "minimax-m4",
           "claude-haiku-5-5",
           "step-5",
