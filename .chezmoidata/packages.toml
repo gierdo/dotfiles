@@ -88,6 +88,7 @@ crates = [
   "worktrunk",
   "yazi-build",
   "zoxide",
+  "zsh-patina",
 ]
 git_crates = [
   "https://github.com/gierdo/valv-cli.git",
