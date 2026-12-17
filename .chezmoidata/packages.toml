@@ -193,6 +193,7 @@ extensions = [
   "npm:context-mode",
   "npm:pi-web-access",
   "npm:@gotgenes/pi-permission-system",
+  "npm:pi-declutter",
   "git:https://github.com/hasit/pi-community-themes",
   "git:https://github.com/gierdo/nvim-editor-mcp",
   "git:https://github.com/nicobailon/pi-mcp-adapter",
