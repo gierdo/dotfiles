@@ -59,7 +59,7 @@
           "minimax-m3.1-flash",
           "hy4-flash",
           "qwen3.8-flash",
-          "muse-spark-1.3-contributor",
+          "muse-ember-1.1",
           "beam-contributor"
         ],
         "opencode": [
@@ -131,8 +131,7 @@
           "glm-5.4",
           "qwen4-max",
           "deepseek-v4.1-flash",
-          "hy4",
-          "gemini-4-argon"
+          "hy4"
         ],
         "opencode": [
           "gpt-6-sol",
@@ -194,7 +193,6 @@
         ],
         "opencode-go": [
           "kimi-k3.1-pro",
-          "gemini-4-argon",
           "minimax-m4",
           "qwen4-max",
           "glm-5.4",
