@@ -43,7 +43,12 @@
       "*secret*.yml": "deny",
       "*secret*.yaml": "deny"
     },
-    "external_directory": "ask",
+    "external_directory": {
+      "*": "ask",
+      "~/.herdr/worktrees/*": "allow",
+      "~/.pi/agent/skills/*": "allow",
+      "~/.pi/agent/git/*": "allow"
+    },
     "external_directory_read": {
       "*": "allow"
     },
@@ -180,6 +185,17 @@
       "git worktree list*": "allow",
       "git branch -a": "allow",
       "git --version": "allow",
+      "git config user.name": "allow",
+      "true": "allow",
+      "ps aux": "allow",
+      "node --version": "allow",
+      "python3 --version": "allow",
+      "xargs wc -l": "allow",
+      "md5sum *": "allow",
+      "chezmoi status*": "allow",
+      "chezmoi managed*": "allow",
+      "chezmoi diff*": "allow",
+      "fc-list*": "allow",
       "command -v *": "allow",
       "uv --version": "allow",
       "node -v": "allow",
@@ -252,6 +268,8 @@
     "codemode": "allow",
     "mcp__nvim_editor_mcp": "allow",
     "workflow_*": "allow",
+    "freecad_*": "allow",
+    "blender_*": "allow",
     "list_mcp_resources": "allow",
     "list_mcp_resource_templates": "allow",
     "read_mcp_resource": "allow",
