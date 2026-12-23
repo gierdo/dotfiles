@@ -21,6 +21,7 @@ tags
 .vim
 .config
 worktrees
+vctx
 
 # LaTeX
 *.fdb_latexmk
