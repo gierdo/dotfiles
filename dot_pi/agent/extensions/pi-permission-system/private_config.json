@@ -45,6 +45,7 @@
     },
     "external_directory": {
       "*": "ask",
+      "~/.local/share/chezmoi/*": "allow",
       "~/.herdr/worktrees/*": "allow",
       "~/.pi/agent/skills/*": "allow",
       "~/.pi/agent/git/*": "allow"
@@ -267,6 +268,7 @@
     "ctx_execute": "allow",
     "codemode": "allow",
     "mcp__nvim_editor_mcp": "allow",
+    "nvim-editor-mcp_*": "allow",
     "workflow_*": "allow",
     "freecad_*": "allow",
     "blender_*": "allow",

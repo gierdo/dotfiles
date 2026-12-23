@@ -1,6 +1,7 @@
 {
   "preferActiveProvider": true,
   "providerOrder": [
+    "vibe",
     "opencode-go",
     "opencode",
     "antigravity",
@@ -23,6 +24,12 @@
     "fast": {
       "thinking": "low",
       "providers": {
+        "vibe": [
+          "mistral-5-0-nano",
+          "mistral-5-0-flash",
+          "zai-glm-5-3-flash",
+          "deepseek-v4-1-flash-1017"
+        ],
         "antigravity": [
           "gemini-3.8-flash",
           "gpt-oss-120b"
@@ -87,6 +94,11 @@
     "balanced": {
       "thinking": "medium",
       "providers": {
+        "vibe": [
+          "mistral-5-0-flash",
+          "mistral-medium-latest",
+          "zai-glm-5-3"
+        ],
         "antigravity": [
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -158,6 +170,11 @@
     "deep": {
       "thinking": "high",
       "providers": {
+        "vibe": [
+          "mistral-large-4-0",
+          "zai-glm-5-3",
+          "mistral-medium-latest"
+        ],
         "antigravity": [
           "gemini-4-hydrogen",
           "claude-opus-5-5",
