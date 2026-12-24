@@ -45,6 +45,6 @@
 ## Tooling
 
 - When navigating, searching, or mutating code at scale, prefer `serena` tools
-  where available.
+  where available. Get usage instructions with the `serena:initial_instructions` tool.
 - When asked to interact with vim or nvim, use the `nvim-editor-mcp` tools
   where available.

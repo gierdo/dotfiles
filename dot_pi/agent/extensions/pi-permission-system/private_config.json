@@ -282,7 +282,21 @@
     "fetch_content": "allow",
     "get_search_content": "allow",
     "source_check": "allow",
-    "web_enable": "allow"
+    "web_enable": "allow",
+    "serena_find_declaration": "allow",
+    "serena_find_file": "allow",
+    "serena_find_implementations": "allow",
+    "serena_find_referencing_symbols": "allow",
+    "serena_find_symbol": "allow",
+    "serena_get_current_config": "allow",
+    "serena_get_diagnostics_for_file": "allow",
+    "serena_get_symbols_overview": "allow",
+    "serena_initial_instructions": "allow",
+    "serena_list_dir": "allow",
+    "serena_list_memories": "allow",
+    "serena_read_file": "allow",
+    "serena_read_memory": "allow",
+    "serena_search_for_pattern": "allow"
   },
   "shellTools": {
     "exec_command": {
