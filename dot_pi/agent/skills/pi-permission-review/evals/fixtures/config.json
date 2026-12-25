@@ -1,0 +1,26 @@
+{
+  "permission": {
+    "*": "ask",
+    "path": {
+      "*": "allow",
+      "*.env": "deny",
+      "~/.ssh/*": "deny"
+    },
+    "external_directory_read": {
+      "*": "allow"
+    },
+    "external_directory_write": {
+      "*": "ask"
+    },
+    "bash": {
+      "*": "ask",
+      "git status *": "ask",
+      "rm -rf *": "deny"
+    }
+  },
+  "shellTools": {
+    "ctx_execute": {
+      "commandArgument": "code"
+    }
+  }
+}

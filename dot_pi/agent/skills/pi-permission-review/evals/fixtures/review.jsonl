@@ -1,0 +1,18 @@
+{"timestamp":"2026-01-01T00:00:00Z","event":"permission_request.waiting","requestId":"req-git-1","surface":"bash","toolName":"bash","command":"git status --short","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:00:01Z","event":"permission_request.approved","requestId":"req-git-1","resolution":"approved","decidedBy":{"kind":"user","via":"dialog"}}
+{"timestamp":"2026-01-01T00:01:00Z","event":"permission_request.waiting","requestId":"req-git-2","surface":"bash","toolName":"bash","command":"git status --short --branch","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:01:01Z","event":"permission_request.approved","requestId":"req-git-2","resolution":"approved_for_session","decidedBy":{"kind":"user","via":"dialog"},"sessionGrantWidth":"proven"}
+{"timestamp":"2026-01-01T00:02:00Z","event":"permission_request.waiting","requestId":"req-git-3","surface":"bash","toolName":"bash","command":"git status --short","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:02:01Z","event":"permission_request.session_approved","requestId":"req-git-3","resolution":"session_approved","decidedBy":{"kind":"session_approval","pattern":"git status *"},"matchedPattern":"git status *"}
+{"timestamp":"2026-01-01T00:03:00Z","event":"permission_request.waiting","requestId":"req-python","surface":"bash","toolName":"bash","command":"python3 -c 'print(1)'","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:03:01Z","event":"permission_request.approved","requestId":"req-python","resolution":"approved_for_session","decidedBy":{"kind":"user","via":"dialog"}}
+{"timestamp":"2026-01-01T00:04:00Z","event":"permission_request.waiting","requestId":"req-python-session","surface":"bash","toolName":"ctx_execute","invokedToolName":"ctx_execute","command":"import json\nprint('x')","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:04:01Z","event":"permission_request.session_approved","requestId":"req-python-session","resolution":"session_approved","decidedBy":{"kind":"session_approval","pattern":"import *"},"matchedPattern":"import *"}
+{"timestamp":"2026-01-01T00:05:00Z","event":"permission_request.waiting","requestId":"req-rm-denied","surface":"bash","toolName":"bash","command":"rm /tmp/example","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:05:01Z","event":"permission_request.denied","requestId":"req-rm-denied","resolution":"denied","decidedBy":{"kind":"user","via":"dialog"},"denialReason":null}
+{"timestamp":"2026-01-01T00:06:00Z","event":"permission_request.waiting","requestId":"req-rm-blocked","surface":"bash","toolName":"bash","command":"rm -rf /tmp/example","matchedPattern":"rm -rf *"}
+{"timestamp":"2026-01-01T00:06:01Z","event":"permission_request.blocked","requestId":"req-rm-blocked","resolution":"policy_denied","decidedBy":{"kind":"rule"},"matchedPattern":"rm -rf *"}
+{"timestamp":"2026-01-01T00:07:00Z","event":"permission_request.waiting","requestId":"req-auto","surface":"bash","toolName":"bash","command":"ls","matchedPattern":"*"}
+{"timestamp":"2026-01-01T00:07:01Z","event":"permission_request.auto_approved","requestId":"req-auto","resolution":"auto_approved","decidedBy":{"kind":"yolo"}}
+{"timestamp":"2026-01-01T00:08:00Z","event":"forwarded_permission.approved","requestId":"req-forwarded","resolution":"approved"}
+{not json
