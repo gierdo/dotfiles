@@ -24,8 +24,10 @@ function safeSessionId(sessionId: string): string {
   return sessionId.replace(/[^A-Za-z0-9_-]/g, "_") || "ephemeral";
 }
 
-function isAcpApi(api: string | undefined): boolean {
-  return api?.toLowerCase().split(/[-_.:]/).includes("acp") ?? false;
+function isGenericAcpApi(api: string | undefined): boolean {
+  const normalized = api?.toLowerCase();
+  if (!normalized || normalized === "vibe-acp") return false;
+  return normalized.split(/[-_.:]/).includes("acp");
 }
 
 async function saveImage(
@@ -53,7 +55,7 @@ async function saveImage(
 
 export default function acpImageAttachments(pi: ExtensionAPI) {
   pi.on("tool_result", async (event, ctx) => {
-    if (!isAcpApi(ctx.model?.api)) return;
+    if (!isGenericAcpApi(ctx.model?.api)) return;
     if (!event.content.some((block) => block.type === "image")) return;
 
     const directory = join(
