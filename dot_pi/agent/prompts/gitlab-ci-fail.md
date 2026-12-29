@@ -1,5 +1,5 @@
 ---
-description: "Diagnose a failed CI job or pipeline from its log and propose the fix"
+description: "Diagnose a failed CI job or pipeline, propose a fix, and apply small local fixes"
 argument-hint: "<job url, pipeline url or MR>"
 ---
 Load the `glab` and `software-engineering` skills. Find out why this CI run failed.
